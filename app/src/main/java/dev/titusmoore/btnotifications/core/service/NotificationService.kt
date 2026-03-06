@@ -1,4 +1,4 @@
-package dev.titusmoore.btnotifications.service.notification
+package dev.titusmoore.btnotifications.core.service.notification
 
 import android.content.ComponentName
 import android.content.Context
@@ -8,8 +8,8 @@ import android.os.IBinder
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
-import dev.titusmoore.btnotifications.getPairedDevice
-import dev.titusmoore.btnotifications.service.ble.BleService
+import dev.titusmoore.btnotifications.core.data.getPairedDevice
+import dev.titusmoore.btnotifications.core.service.ble.BleService
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

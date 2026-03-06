@@ -1,4 +1,4 @@
-package dev.titusmoore.btnotifications
+package dev.titusmoore.btnotifications.core.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore

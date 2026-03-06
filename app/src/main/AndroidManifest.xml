@@ -17,7 +17,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BTNotifications">
         <activity
-            android:name=".MainActivity"
+            android:name=".core.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.BTNotifications">
@@ -28,10 +28,10 @@
             </intent-filter>
         </activity>
         <service
-            android:name=".service.ble.BleService"
+            android:name=".core.service.ble.BleService"
             android:exported="false" />
         <service
-            android:name=".service.notification.NotificationService"
+            android:name=".core.service.notification.NotificationService"
             android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>

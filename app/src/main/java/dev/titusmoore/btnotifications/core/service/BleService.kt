@@ -1,4 +1,4 @@
-package dev.titusmoore.btnotifications.service.ble
+package dev.titusmoore.btnotifications.core.service.ble
 
 import android.app.Service
 import android.bluetooth.BluetoothAdapter
@@ -12,7 +12,7 @@ import android.content.Intent
 import android.os.Binder
 import android.os.IBinder
 import android.util.Log
-import dev.titusmoore.btnotifications.savePairedDevice
+import dev.titusmoore.btnotifications.core.data.savePairedDevice
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,4 +1,4 @@
-package dev.titusmoore.btnotifications
+package dev.titusmoore.btnotifications.core
 
 import android.Manifest
 import android.bluetooth.BluetoothGattService
@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -42,8 +43,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.titusmoore.btnotifications.bluetooth.BleManager.BleManager
-import dev.titusmoore.btnotifications.service.ble.BleService
+import dev.titusmoore.btnotifications.core.bluetooth.BleManager.BleManager
+import dev.titusmoore.btnotifications.core.service.ble.BleService
 import dev.titusmoore.btnotifications.ui.theme.BTNotificationsTheme
 import java.util.UUID
 
@@ -173,36 +174,38 @@ fun BluetoothControls(bleService: BleService?, modifier: Modifier = Modifier) {
             }
 
     Column(modifier = modifier) {
-        FilledTonalButton(
-                onClick = {
-                    permissionLauncher.launch(
-                            arrayOf(
-                                    android.Manifest.permission.BLUETOOTH_SCAN,
-                                    android.Manifest.permission.BLUETOOTH_CONNECT,
-                                    android.Manifest.permission.ACCESS_FINE_LOCATION,
-                            )
-                    )
-                }
-        ) { Text("Scan For Devices") }
-        FilledTonalButton(
-                onClick = {
-                    if (bleService != null) {
-                        val services = bleService.fetchGattInformation()
-                        Log.d("TESTING", services?.size.toString())
-                        services?.forEach { service ->
-                            Log.d("TESTING", service.uuid.toString())
-                            service.characteristics.forEach { characteristic ->
-                                Log.d("TESTING", characteristic.uuid.toString())
-                            }
-                        }
-                        bleService.sendData(
-                                "Hello, World".toByteArray(),
-                                UUID.fromString("00001815-0000-1000-8000-00805f9b34fb"),
-                                UUID.fromString("00002a56-0000-1000-8000-00805f9b34fb")
+        Row {
+            FilledTonalButton(
+                    onClick = {
+                        permissionLauncher.launch(
+                                arrayOf(
+                                        android.Manifest.permission.BLUETOOTH_SCAN,
+                                        android.Manifest.permission.BLUETOOTH_CONNECT,
+                                        android.Manifest.permission.ACCESS_FINE_LOCATION,
+                                )
                         )
                     }
-                }
-        ) { Text("Send Test") }
+            ) { Text("Scan For Devices") }
+            FilledTonalButton(
+                    onClick = {
+                        if (bleService != null) {
+                            val services = bleService.fetchGattInformation()
+                            Log.d("TESTING", services?.size.toString())
+                            services?.forEach { service ->
+                                Log.d("TESTING", service.uuid.toString())
+                                service.characteristics.forEach { characteristic ->
+                                    Log.d("TESTING", characteristic.uuid.toString())
+                                }
+                            }
+                            bleService.sendData(
+                                    "Hello, World".toByteArray(),
+                                    UUID.fromString("00001815-0000-1000-8000-00805f9b34fb"),
+                                    UUID.fromString("00002a56-0000-1000-8000-00805f9b34fb")
+                            )
+                        }
+                    }
+            ) { Text("Send Test") }
+        }
         LazyColumn {
             items(btManager.leBtDevices) { device ->
                 Surface(
@@ -212,10 +215,11 @@ fun BluetoothControls(bleService: BleService?, modifier: Modifier = Modifier) {
                             }
                         }
                 ) {
-                    Row {
-                        Text(text = device.name ?: "Unknown Device")
-                        Text(text = device.address ?: "Unknown Device")
-                    }
+                    IconCard(
+                            device.name ?: "Unknown Device",
+                            "not-implement",
+                            device.address ?: "Unknown Address"
+                    )
                 }
             }
         }
@@ -238,6 +242,30 @@ fun BluetoothControls(bleService: BleService?, modifier: Modifier = Modifier) {
                 }
             }
         }
+    }
+}
+
+@Composable
+fun IconCard(title: String, icon: String, content: String) {
+    OutlinedCard() {
+        Row() {
+            Column() {
+                Text(text = title)
+                Text(text = content)
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun IconCardPreview() {
+    BTNotificationsTheme {
+        IconCard(
+                "My Testing Card",
+                "not-implemented",
+                "My text is rather cool, please connect to me."
+        )
     }
 }
 

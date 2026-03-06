@@ -1,4 +1,4 @@
-package dev.titusmoore.btnotifications.bluetooth.BleManager
+package dev.titusmoore.btnotifications.core.bluetooth.BleManager
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
